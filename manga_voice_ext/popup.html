@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Manga Voice Settings</title>
+  <link rel="stylesheet" href="popup.css" />
+</head>
+<body>
+  <div class="mve-popup">
+    <header class="pp-header">
+      <div class="pp-brand">
+        <img src="icons/icon48.png" alt="Manga Voice" class="pp-logo" />
+        <div>
+          <h1 class="pp-title">Manga Voice</h1>
+          <span class="pp-version" id="pp-version">v1.4.0</span>
+        </div>
+      </div>
+      <span class="pp-conn-badge" id="pp-conn-badge">Checking…</span>
+    </header>
+
+    <!-- Open in Guided Reader CTA -->
+    <button type="button" id="pp-open-reader-btn" class="pp-btn pp-btn-reader">
+      Open in Reader ↗
+    </button>
+
+    <!-- Gemini API Keys -->
+    <section class="pp-card">
+      <div class="pp-card-head">
+        <span class="pp-section-title">Gemini API Key</span>
+        <span class="pp-key-status" id="pp-key-status">Not set</span>
+      </div>
+      <div class="pp-input-row">
+        <input
+          type="password"
+          id="pp-api-key-input"
+          class="pp-input"
+          placeholder="Primary Gemini API key…"
+          autocomplete="off"
+          spellcheck="false"
+        />
+      </div>
+      <div class="pp-btn-row">
+        <button type="button" id="pp-save-key-btn" class="pp-btn pp-btn-primary">Save Key</button>
+        <button type="button" id="pp-test-key-btn" class="pp-btn">Test Key</button>
+        <button type="button" id="pp-clear-key-btn" class="pp-btn pp-btn-danger">Clear</button>
+      </div>
+
+      <details class="pp-dual-keys">
+        <summary>Optional Separate Vision / TTS Keys</summary>
+        <div class="pp-dual-group">
+          <div class="pp-card-head">
+            <span class="pp-label pp-label-male">Vision Key (gemini-3.5-flash-lite)</span>
+            <span class="pp-sub-key-status" id="pp-vision-key-status">Using primary</span>
+          </div>
+          <input
+            type="password"
+            id="pp-vision-key-input"
+            class="pp-input"
+            placeholder="Optional Vision API key…"
+            autocomplete="off"
+            spellcheck="false"
+          />
+          <div class="pp-btn-row">
+            <button type="button" id="pp-save-vision-key-btn" class="pp-btn">Save</button>
+            <button type="button" id="pp-test-vision-key-btn" class="pp-btn">Test</button>
+            <button type="button" id="pp-clear-vision-key-btn" class="pp-btn pp-btn-danger">Clear</button>
+          </div>
+        </div>
+
+        <div class="pp-dual-group">
+          <div class="pp-card-head">
+            <span class="pp-label pp-label-female">TTS Key (gemini-3.8-flash-lite-tts)</span>
+            <span class="pp-sub-key-status" id="pp-tts-key-status">Using primary</span>
+          </div>
+          <input
+            type="password"
+            id="pp-tts-key-input"
+            class="pp-input"
+            placeholder="Optional TTS API key…"
+            autocomplete="off"
+            spellcheck="false"
+          />
+          <div class="pp-btn-row">
+            <button type="button" id="pp-save-tts-key-btn" class="pp-btn">Save</button>
+            <button type="button" id="pp-test-tts-key-btn" class="pp-btn">Test</button>
+            <button type="button" id="pp-clear-tts-key-btn" class="pp-btn pp-btn-danger">Clear</button>
+          </div>
+        </div>
+      </details>
+
+      <div class="pp-feedback" id="pp-key-feedback" aria-live="polite"></div>
+    </section>
+
+    <!-- Reading & Voices -->
+    <section class="pp-card">
+      <div class="pp-card-head">
+        <span class="pp-section-title">Reading &amp; Voices</span>
+      </div>
+
+      <div class="pp-field-grid">
+        <label class="pp-field">
+          <span class="pp-label">Default Direction</span>
+          <select id="pp-reading-order" class="pp-select">
+            <option value="rtl">RTL Manga</option>
+            <option value="ltr">LTR Comic</option>
+          </select>
+        </label>
+
+        <label class="pp-field">
+          <span class="pp-label">Playback Speed</span>
+          <select id="pp-playback-rate" class="pp-select">
+            <option value="0.5">0.5x</option>
+            <option value="0.75">0.75x</option>
+            <option value="0.9">0.9x</option>
+            <option value="1">1.0x</option>
+            <option value="1.25">1.25x</option>
+            <option value="1.5">1.5x</option>
+            <option value="1.75">1.75x</option>
+            <option value="2">2.0x</option>
+          </select>
+        </label>
+
+        <label class="pp-field">
+          <span class="pp-label pp-label-male">Male Voice</span>
+          <input
+            type="text"
+            id="pp-male-voice"
+            class="pp-input"
+            list="pp-male-voice-list"
+            placeholder="Charon"
+          />
+          <datalist id="pp-male-voice-list"></datalist>
+        </label>
+
+        <label class="pp-field">
+          <span class="pp-label pp-label-female">Female Voice</span>
+          <input
+            type="text"
+            id="pp-female-voice"
+            class="pp-input"
+            list="pp-female-voice-list"
+            placeholder="Aoede"
+          />
+          <datalist id="pp-female-voice-list"></datalist>
+        </label>
+      </div>
+
+      <label class="pp-field">
+        <span class="pp-label">TTS Model (auto-fallback: 3.8 → 3.1 → Edge TTS)</span>
+        <select id="pp-tts-model" class="pp-select">
+          <option value="gemini-3.8-flash-lite-tts">Gemini 3.8 Flash-Lite TTS (default)</option>
+          <option value="gemini-3.1-flash-tts-preview">Gemini 3.1 Flash TTS Preview</option>
+          <option value="gemini-3.8-flash-tts">Gemini 3.8 Flash TTS</option>
+          <option value="gemini-2.5-flash-preview-tts">Gemini 2.5 Flash Preview TTS</option>
+          <option value="browser-tts">Edge TTS / Browser Voices (Free · Unlimited)</option>
+        </select>
+      </label>
+    </section>
+
+    <!-- Behavior Toggles -->
+    <section class="pp-card">
+      <div class="pp-card-head">
+        <span class="pp-section-title">Hands-Free &amp; Immersion</span>
+      </div>
+
+      <label class="pp-toggle">
+        <span>
+          <strong>Zoom to Active Bubble</strong>
+          <small>Smooth pan/zoom in reader.html (max 2.0x)</small>
+        </span>
+        <input type="checkbox" id="pp-zoom-to-bubble" />
+        <span class="pp-switch" aria-hidden="true"></span>
+      </label>
+
+      <label class="pp-toggle">
+        <span>
+          <strong>Auto-Advance</strong>
+          <small>Scroll &amp; play next page when audio ends</small>
+        </span>
+        <input type="checkbox" id="pp-auto-advance" />
+        <span class="pp-switch" aria-hidden="true"></span>
+      </label>
+
+      <label class="pp-toggle">
+        <span>
+          <strong>1-Page Prefetch</strong>
+          <small>Quietly pre-load next 1 page while playing</small>
+        </span>
+        <input type="checkbox" id="pp-auto-prefetch" />
+        <span class="pp-switch" aria-hidden="true"></span>
+      </label>
+
+      <label class="pp-toggle">
+        <span>
+          <strong>Follow-Scroll Mode</strong>
+          <small>Read landed page after 600ms scroll pause</small>
+        </span>
+        <input type="checkbox" id="pp-follow-scroll" />
+        <span class="pp-switch" aria-hidden="true"></span>
+      </label>
+
+      <label class="pp-toggle">
+        <span>
+          <strong>Live Subtitle Pill</strong>
+          <small>Bottom-center caption with speaker tag</small>
+        </span>
+        <input type="checkbox" id="pp-show-subtitles" />
+        <span class="pp-switch" aria-hidden="true"></span>
+      </label>
+
+      <label class="pp-toggle">
+        <span>
+          <strong>Minimal Bubble Mode</strong>
+          <small>Shrink bubble while playing (click to expand)</small>
+        </span>
+        <input type="checkbox" id="pp-minimal-bubble" />
+        <span class="pp-switch" aria-hidden="true"></span>
+      </label>
+
+      <label class="pp-toggle">
+        <span>
+          <strong>Auto-Next Chapter</strong>
+          <small>Open next chapter at chapter end</small>
+        </span>
+        <input type="checkbox" id="pp-auto-next-chapter" />
+        <span class="pp-switch" aria-hidden="true"></span>
+      </label>
+    </section>
+
+    <!-- Active Tab Status & Controls -->
+    <section class="pp-card" id="pp-tab-card">
+      <div class="pp-card-head">
+        <span class="pp-section-title">Active Reader Tab</span>
+        <span class="pp-tab-page" id="pp-tab-page">—</span>
+      </div>
+      <div class="pp-tab-meta" id="pp-tab-meta">Open a chapter on comix.li to control playback.</div>
+      <div class="pp-controls-row">
+        <button type="button" id="pp-ctrl-prev" class="pp-btn" disabled>‹ Prev</button>
+        <button type="button" id="pp-ctrl-play" class="pp-btn pp-btn-primary" disabled>▶ Play</button>
+        <button type="button" id="pp-ctrl-stop" class="pp-btn pp-btn-danger" disabled>■ Stop</button>
+        <button type="button" id="pp-ctrl-next" class="pp-btn" disabled>Next ›</button>
+      </div>
+    </section>
+
+    <footer class="pp-footer">
+      <kbd>Space</kbd> Play/Pause · <kbd>←</kbd>/<kbd>→</kbd> or <kbd>J</kbd>/<kbd>K</kbd> Page · <kbd>[</kbd>/<kbd>]</kbd> Speed
+    </footer>
+  </div>
+
+  <script src="constants.js"></script>
+  <script src="popup.js"></script>
+</body>
+</html>

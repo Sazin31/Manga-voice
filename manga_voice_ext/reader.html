@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Manga Voice — Guided Reader</title>
+  <link rel="stylesheet" href="reader.css" />
+</head>
+<body>
+  <div class="rd-app">
+    <!-- Top Control Bar -->
+    <header class="rd-topbar">
+      <div class="rd-brand">
+        <img src="icons/icon48.png" alt="Manga Voice" class="rd-logo" />
+        <div class="rd-chapter-info">
+          <span class="rd-title" id="rd-chapter-title">Manga Voice Reader</span>
+          <span class="rd-status" id="rd-status">Paste a comix.li chapter URL or open from popup</span>
+        </div>
+      </div>
+
+      <form class="rd-url-form" id="rd-url-form">
+        <input
+          type="url"
+          id="rd-url-input"
+          class="rd-url-input"
+          placeholder="https://comix.li/title/.../chapter-..."
+          spellcheck="false"
+        />
+        <button type="submit" id="rd-load-btn" class="rd-btn">Load</button>
+        <button type="button" id="rd-open-pdf-btn" class="rd-btn rd-pdf-btn" title="Open a local PDF, CBZ, or CBR file">Open File</button>
+        <input type="file" id="rd-pdf-input" accept="application/pdf,.pdf,.cbz,.cbr,application/vnd.comicbook+zip,application/vnd.comicbook-rar,application/zip,application/x-rar-compressed" hidden />
+      </form>
+
+      <div class="rd-controls">
+        <button type="button" id="rd-prev-btn" class="rd-btn rd-icon-btn" title="Previous page (← / J)" disabled>‹</button>
+        <select id="rd-page-select" class="rd-select rd-page-select" title="Jump to page" disabled>
+          <option value="0">0/0</option>
+        </select>
+        <button type="button" id="rd-play-btn" class="rd-btn rd-btn-primary" title="Play / Pause (Space)" disabled>▶ Play</button>
+        <button type="button" id="rd-stop-btn" class="rd-btn rd-btn-danger rd-icon-btn" title="Stop &amp; cancel" disabled>■</button>
+        <button type="button" id="rd-next-btn" class="rd-btn rd-icon-btn" title="Next page (→ / K)" disabled>›</button>
+
+        <button type="button" id="rd-dir-btn" class="rd-btn rd-dir-btn" title="Toggle reading direction">RTL</button>
+
+        <select id="rd-speed-select" class="rd-select" title="Playback speed ([ / ])">
+          <option value="0.5">0.5x</option>
+          <option value="0.75">0.75x</option>
+          <option value="0.9">0.9x</option>
+          <option value="1">1.0x</option>
+          <option value="1.25">1.25x</option>
+          <option value="1.5">1.5x</option>
+          <option value="1.75">1.75x</option>
+          <option value="2">2.0x</option>
+        </select>
+
+        <button type="button" id="rd-zoom-btn" class="rd-btn rd-toggle-btn" aria-pressed="false" title="Zoom to Active Bubble (Z)">
+          Zoom: OFF
+        </button>
+
+        <button type="button" id="rd-sub-btn" class="rd-btn rd-toggle-btn is-on" aria-pressed="true" title="Toggle Live Subtitles (S)">
+          CC
+        </button>
+
+        <span class="rd-pf-tag" id="rd-pf-tag"></span>
+      </div>
+    </header>
+
+    <!-- Main Reader Stage -->
+    <main class="rd-stage" id="rd-stage">
+      <div class="rd-empty-state" id="rd-empty-state">
+        <img src="icons/icon128.png" alt="" class="rd-empty-icon" />
+        <h2>Guided Manga, PDF &amp; Comic Reader</h2>
+        <p>Open any chapter on <strong>comix.li</strong> → click <strong>Open in Reader ↗</strong> from the popup — or click <strong>Open File</strong> above for local <strong>.pdf</strong>, <strong>.cbz</strong>, or <strong>.cbr</strong> books.</p>
+        <p class="rd-hint">Text PDFs extract locally (0 Gemini calls). Scanned PDFs, CBZ, and CBR comics use 3-page Vision batching with local caching &amp; speaker-coded bubble highlights.</p>
+      </div>
+
+      <div class="rd-viewport" id="rd-viewport" hidden>
+        <div class="rd-zoom-layer" id="rd-zoom-layer">
+          <div class="rd-page-frame" id="rd-page-frame">
+            <img id="rd-page-img" class="rd-page-img" alt="Manga page" draggable="false" />
+            <canvas id="rd-pdf-canvas" class="rd-pdf-canvas" hidden></canvas>
+            <div id="rd-bubble-highlight" class="rd-bubble-highlight mve-hidden" aria-hidden="true"></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="rd-error-banner mve-hidden" id="rd-error-banner" role="alert"></div>
+
+      <div class="rd-chapter-end mve-hidden" id="rd-chapter-end">
+        <span class="rd-end-badge">End of Chapter</span>
+        <button type="button" id="rd-next-chapter-btn" class="rd-btn rd-btn-primary mve-hidden">
+          Next Chapter ›
+        </button>
+      </div>
+    </main>
+
+    <!-- Live Subtitle Pill -->
+    <div class="rd-subtitle-pill mve-hidden" id="rd-subtitle-pill" aria-live="polite">
+      <button
+        type="button"
+        class="rd-sub-speaker"
+        id="rd-sub-speaker"
+        title="Click to change speaker (male → female → boy → girl → narrator)"
+      ></button>
+      <span class="rd-sub-text" id="rd-sub-text"></span>
+    </div>
+
+    <footer class="rd-footer">
+      <kbd>Space</kbd> Play/Pause · <kbd>←</kbd>/<kbd>→</kbd> or <kbd>J</kbd>/<kbd>K</kbd> Page · <kbd>[</kbd>/<kbd>]</kbd> Speed · <kbd>Z</kbd> Auto-Zoom · <kbd>S</kbd> Subtitles
+    </footer>
+  </div>
+
+  <script src="lib/pdf.min.js"></script>
+  <script src="comic-archive.js"></script>
+  <script src="constants.js"></script>
+  <script src="reader.js"></script>
+</body>
+</html>

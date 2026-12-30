@@ -1,0 +1,370 @@
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  width: 344px;
+  background: #0b1120;
+  color: #f1f5f9;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  font-size: 12px;
+  line-height: 1.4;
+}
+
+.mve-popup {
+  padding: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.pp-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.pp-brand {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}
+
+.pp-logo {
+  width: 30px;
+  height: 30px;
+  border-radius: 8px;
+}
+
+.pp-title {
+  margin: 0;
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 1.2;
+  color: #f8fafc;
+}
+
+.pp-version {
+  font-size: 10px;
+  color: #64748b;
+}
+
+.pp-conn-badge {
+  padding: 2px 8px;
+  border-radius: 999px;
+  font-size: 10px;
+  font-weight: 600;
+  background: rgba(51, 65, 85, 0.8);
+  color: #94a3b8;
+  border: 1px solid rgba(148, 163, 184, 0.2);
+}
+
+.pp-conn-badge.is-connected {
+  background: rgba(20, 83, 45, 0.55);
+  color: #86efac;
+  border-color: rgba(34, 197, 94, 0.4);
+}
+
+.pp-card {
+  background: rgba(15, 23, 42, 0.96);
+  border: 1px solid rgba(148, 163, 184, 0.18);
+  border-radius: 10px;
+  padding: 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.pp-card-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.pp-section-title {
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: #94a3b8;
+}
+
+.pp-key-status {
+  font-size: 10px;
+  font-weight: 600;
+  padding: 2px 7px;
+  border-radius: 999px;
+  background: rgba(120, 53, 15, 0.45);
+  color: #fde68a;
+  border: 1px solid rgba(245, 158, 11, 0.35);
+}
+
+.pp-key-status.is-saved {
+  background: rgba(20, 83, 45, 0.55);
+  color: #86efac;
+  border-color: rgba(34, 197, 94, 0.4);
+}
+
+.pp-input-row {
+  display: flex;
+  gap: 6px;
+}
+
+.pp-input,
+.pp-select {
+  width: 100%;
+  padding: 6px 8px;
+  border-radius: 7px;
+  border: 1px solid rgba(148, 163, 184, 0.25);
+  background: #020617;
+  color: #f1f5f9;
+  font-size: 12px;
+  font-family: inherit;
+  outline: none;
+  transition: border-color 120ms ease;
+}
+
+.pp-input:focus,
+.pp-select:focus {
+  border-color: #38bdf8;
+}
+
+.pp-btn-row {
+  display: grid;
+  grid-template-columns: 1.2fr 1fr 0.8fr;
+  gap: 6px;
+}
+
+.pp-controls-row {
+  display: grid;
+  grid-template-columns: 1fr 1.2fr 0.9fr 1fr;
+  gap: 5px;
+}
+
+.pp-btn {
+  padding: 6px 8px;
+  border-radius: 7px;
+  border: 1px solid rgba(148, 163, 184, 0.25);
+  background: #1e293b;
+  color: #e2e8f0;
+  font-size: 11px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 120ms ease, border-color 120ms ease, opacity 120ms ease;
+}
+
+.pp-btn:hover:not(:disabled) {
+  background: #334155;
+  border-color: rgba(148, 163, 184, 0.45);
+}
+
+.pp-btn:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.pp-btn-primary {
+  background: #0284c7;
+  border-color: rgba(56, 189, 248, 0.5);
+  color: #fff;
+}
+
+.pp-btn-primary:hover:not(:disabled) {
+  background: #0369a1;
+}
+
+.pp-btn-danger {
+  background: rgba(127, 29, 29, 0.45);
+  border-color: rgba(248, 113, 113, 0.35);
+  color: #fecaca;
+}
+
+.pp-btn-danger:hover:not(:disabled) {
+  background: rgba(153, 27, 27, 0.7);
+}
+
+.pp-btn-reader {
+  width: 100%;
+  padding: 8px 12px;
+  background: linear-gradient(90deg, #0284c7, #0d9488);
+  border-color: rgba(56, 189, 248, 0.55);
+  color: #ffffff;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+}
+
+.pp-btn-reader:hover:not(:disabled) {
+  filter: brightness(1.08);
+}
+
+.pp-dual-keys {
+  border-top: 1px solid rgba(148, 163, 184, 0.14);
+  padding-top: 6px;
+}
+
+.pp-dual-keys summary {
+  cursor: pointer;
+  font-size: 10.5px;
+  font-weight: 600;
+  color: #7dd3fc;
+  user-select: none;
+  outline: none;
+}
+
+.pp-dual-group {
+  margin-top: 8px;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.pp-sub-key-status {
+  font-size: 9.5px;
+  color: #94a3b8;
+}
+
+.pp-sub-key-status.is-saved {
+  color: #86efac;
+}
+
+.pp-feedback {
+  min-height: 15px;
+  font-size: 11px;
+  color: #94a3b8;
+  word-break: break-word;
+}
+
+.pp-feedback.is-ok {
+  color: #86efac;
+}
+
+.pp-feedback.is-error {
+  color: #fca5a5;
+}
+
+.pp-field-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+
+.pp-field {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.pp-label {
+  font-size: 10px;
+  font-weight: 600;
+  color: #94a3b8;
+}
+
+.pp-label-male {
+  color: #7dd3fc;
+}
+
+.pp-label-female {
+  color: #f9a8d4;
+}
+
+/* Toggle switches */
+.pp-toggle {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  cursor: pointer;
+  padding: 2px 0;
+  position: relative;
+}
+
+.pp-toggle > span:first-child {
+  display: flex;
+  flex-direction: column;
+}
+
+.pp-toggle strong {
+  font-size: 11.5px;
+  font-weight: 600;
+  color: #e2e8f0;
+}
+
+.pp-toggle small {
+  font-size: 10px;
+  color: #64748b;
+}
+
+.pp-toggle input {
+  position: absolute;
+  opacity: 0;
+  width: 0;
+  height: 0;
+}
+
+.pp-switch {
+  width: 34px;
+  height: 19px;
+  border-radius: 999px;
+  background: #334155;
+  position: relative;
+  flex-shrink: 0;
+  transition: background-color 140ms ease;
+}
+
+.pp-switch::after {
+  content: "";
+  position: absolute;
+  top: 2.5px;
+  left: 2.5px;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: #e2e8f0;
+  transition: transform 140ms ease;
+}
+
+.pp-toggle input:checked + .pp-switch {
+  background: #0284c7;
+}
+
+.pp-toggle input:checked + .pp-switch::after {
+  transform: translateX(15px);
+}
+
+.pp-tab-page {
+  font-size: 11px;
+  font-weight: 600;
+  color: #cbd5e1;
+  font-variant-numeric: tabular-nums;
+}
+
+.pp-tab-meta {
+  font-size: 11px;
+  color: #94a3b8;
+  background: rgba(2, 6, 23, 0.55);
+  border: 1px solid rgba(148, 163, 184, 0.14);
+  border-radius: 6px;
+  padding: 5px 7px;
+  word-break: break-word;
+}
+
+.pp-footer {
+  text-align: center;
+  font-size: 10px;
+  color: #64748b;
+}
+
+.pp-footer kbd {
+  background: #1e293b;
+  border: 1px solid rgba(148, 163, 184, 0.25);
+  border-radius: 4px;
+  padding: 0 4px;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 9.5px;
+  color: #cbd5e1;
+}
