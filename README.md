@@ -20,7 +20,11 @@
 
 ## Demo
 
-[▶️ Watch Manga Voice Demo (with Audio)](https://raw.githubusercontent.com/Sazin31/Manga-voice/main/manga-voice-demo%20(2).mp4)
+▶️ Watch Manga Voice Demo (with Audio)
+
+<div align="center">
+  <video src="https://raw.githubusercontent.com/Sazin31/Manga-voice/refs/heads/main/manga-voice-demo%20(2).mp4" controls width="100%"></video>
+</div>
 
 ---
 
